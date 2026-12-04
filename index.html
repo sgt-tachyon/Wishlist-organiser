@@ -90,8 +90,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 @media(max-width:600px){
   dialog[open]{animation:drawerUp .22s ease-out}
   dialog{max-height:92vh;max-height:92dvh}
-  #modal .mb,#bk .mb,#split .mb{max-height:calc(92vh - 170px);max-height:calc(92dvh - 170px)}
-  #modal .mh::before,#bk .mh::before,#split .mh::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:-6px auto 14px}
+  #modal .mb,#bk .mb,#split .mb,#fold .mb{max-height:calc(92vh - 170px);max-height:calc(92dvh - 170px)}
+  #modal .mh::before,#bk .mh::before,#split .mh::before,#fold .mh::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:-6px auto 14px}
 }
 .mh:focus{outline:none}
 /* split-by-variant drawer */
@@ -155,6 +155,64 @@ textarea.in{min-height:130px;font:12px/1.4 ui-monospace,Menlo,monospace}
 #toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:92vw;display:flex;gap:14px;align-items:center}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;padding:0}
+/* card sizes: Large (default) / Medium / Small */
+#viewbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:0 14px 2px}
+#viewbar[hidden]{display:none}
+#viewbar .vl{font-size:12px;color:var(--muted)}
+#dens button{display:flex;align-items:center;justify-content:center;width:36px;padding:6px 0}
+#dens svg{fill:currentColor}
+.grid.dc{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.grid.dd{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.mini{min-width:0}
+.mini .thumb{font-size:22px}
+.mini .badge{left:5px;top:5px;padding:1px 7px 1px 5px;font-size:10.5px;max-width:calc(100% - 44px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mini .qb{position:absolute;right:5px;top:5px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;border-radius:10px;padding:1px 6px;z-index:1}
+.mini .body{padding:7px 8px 8px;gap:5px}
+.mini .ttl{font-size:12.5px;line-height:1.25}
+.mini .sel.s{padding:3px 5px;font-size:12px;min-width:0}
+.mini .price{font-size:14px}
+.mini .tag{font-size:10.5px;padding:1px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .acts{display:flex;gap:4px;margin-top:auto}
+.mini .acts button{flex:1;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:8px;height:30px;font-size:14px;color:var(--muted);padding:0;white-space:nowrap}
+.mini .acts button:active{background:var(--hover)}
+.mini .acts .ok{color:var(--g1)}
+.mini .acts .again{flex:3;font-size:12px}
+.mini .acts sup{font-size:9px;margin-left:1px}
+.grid.dd .mini .body{padding:6px 6px 7px;gap:4px}
+.grid.dd .ttl{font-size:11.5px}
+.grid.dd .price{font-size:13px}
+.grid.dd .tag{display:none}
+.grid.dd .badge{padding:4px;font-size:0;gap:0}.grid.dd .badge .dot{margin:0}
+.grid.dd .acts button{height:28px}
+.grid.dd .acts .lbl{display:none}
+.grid.dd .acts .again{flex:1}
+@keyframes flash{0%,100%{box-shadow:var(--sh)}30%{box-shadow:0 0 0 3px var(--accent)}}
+.card.flash{animation:flash 1.6s ease 1}
+/* arrange folders */
+.fl{display:grid;gap:8px}
+.fr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--panel)}
+.fr.drag{box-shadow:var(--sh);border-color:var(--accent);background:var(--hover)}
+.fh{width:28px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:grab;touch-action:none;font-size:20px;-webkit-user-select:none;user-select:none}
+.fn{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc{color:var(--muted);font-size:12px}
+.fr button{border:1px solid var(--line);background:var(--panel);border-radius:8px;width:34px;height:34px;color:var(--muted)}
+.fr button:disabled{opacity:.3}
+/* duplicate warning */
+.dup{border:1px solid var(--warn);background:var(--hover);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.dup .dh{font-weight:650;color:var(--warn);font-size:14px}
+.dl{display:grid;gap:8px}
+.dupi{display:flex;gap:10px;align-items:center}
+.dupi .dt{width:46px;height:46px;flex:none;border-radius:8px;background:var(--panel);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);border:1px solid var(--line)}
+.dupi .dt img{width:100%;height:100%;object-fit:contain;background:#fff}
+.dupi .di{flex:1;min-width:0}
+.dupi .dn{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dupi .dm{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dupi .dw{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.dupi .dw span{font-size:11px;background:var(--panel);border:1px solid var(--warn);color:var(--warn);border-radius:20px;padding:0 7px}
+.dupnote{flex:1 1 100%;font-size:13px;color:var(--warn)}
+#modal .mf{flex-wrap:wrap}
+.btn.danger{color:var(--err)}
+.dup[hidden],.dupnote[hidden],#mDelete[hidden],#dens[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -166,6 +224,7 @@ textarea.in{min-height:130px;font:12px/1.4 ui-monospace,Menlo,monospace}
   <div class="scroll" id="nav"></div>
 </header>
 <section id="summary"></section>
+<div id="viewbar" hidden><span class="vl">Card size</span><div class="seg" id="dens"></div></div>
 <section id="content"></section>
 <button class="fab" id="addItem">+ Add item</button>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -173,6 +232,7 @@ textarea.in{min-height:130px;font:12px/1.4 ui-monospace,Menlo,monospace}
 <dialog id="modal">
   <div class="mh" id="mTitle" tabindex="-1" autofocus>Add item</div>
   <div class="mb">
+    <div class="dup" id="dup" hidden role="status"><div class="dh" id="dupH"></div><div class="dl" id="dupL"></div></div>
     <div class="f"><label>Name</label><input class="in" id="f_title" placeholder="What do you want?"></div>
     <div class="f"><label>Product link (optional)</label><div class="lrow"><input class="in" id="f_url" inputmode="url" autocapitalize="off" placeholder="Paste a product link"><button type="button" class="btn" id="pasteBtn">Paste</button></div></div>
     <div class="f"><label>Picture</label>
@@ -191,7 +251,13 @@ textarea.in{min-height:130px;font:12px/1.4 ui-monospace,Menlo,monospace}
     </div>
     <div class="st" id="mst"></div>
   </div>
-  <div class="mf"><button type="button" class="btn" id="mCancel">Cancel</button><button type="button" class="btn primary" id="mSave">Save item</button></div>
+  <div class="mf"><span class="dupnote" id="dupNote" hidden>⚠ Looks like something you already added. You can still save it.</span><button type="button" class="btn danger" id="mDelete" hidden>Delete</button><span style="flex:1"></span><button type="button" class="btn" id="mCancel">Cancel</button><button type="button" class="btn primary" id="mSave">Save item</button></div>
+</dialog>
+
+<dialog id="fold">
+  <div class="mh" tabindex="-1" autofocus>Arrange folders<div class="sub2">Drag the handle, or use the arrows. This is the order of your folder tabs.</div></div>
+  <div class="mb"><div class="fl" id="foldList"></div></div>
+  <div class="mf"><button type="button" class="btn primary" id="foldDone">Done</button></div>
 </dialog>
 
 <dialog id="split">
@@ -297,7 +363,7 @@ function scope(){
     return !i.bought&&(f==='all'||i.folderId===f)})}
 function render(){
   $('#nav').hidden=S.ui.view==='priority';           /* the folder row only belongs to the gallery */
-  renderNav();renderSummary();renderContent();
+  renderNav();renderSummary();renderViewbar();renderContent();
   const c=scope().length;$('#subtitle').textContent=c+(c===1?' item':' items');
   document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===S.ui.view))}
 function renderNav(){
@@ -307,6 +373,7 @@ function renderNav(){
   S.folders.map(x=>`<button class="fch ${f===x.id?'on':''}" data-act="folder" data-id="${x.id}">${esc(x.name)}</button>`).join('');
   if(f!=='all'&&f!=='bought')h+=`<button class="fch add" data-act="renfolder">Rename</button><button class="fch add" data-act="delfolder">Delete</button>`;
   h+=`<button class="fch add" data-act="newfolder">+ Folder</button>`;
+  if(S.folders.length>=2)h+=`<button class="fch add" data-act="arrange">⇅ Reorder</button>`;
   $('#nav').innerHTML=h;
   const on=$('#nav .on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'nearest',block:'nearest'});
 }
@@ -338,14 +405,35 @@ function card(it,compact,inB){
   const gsel=`<select class="sel s" aria-label="Priority group" data-f="group" data-id="${it.id}">${GROUPS.map(x=>`<option value="${x}" ${x===g?'selected':''}>${esc(gname(x))}</option>`).join('')}</select>`;
   const edit=`<button class="ico" aria-label="Edit" data-act="edit" data-id="${it.id}">&#9998;</button>`;
   const del=`<button class="ico" aria-label="Delete" data-act="del" data-id="${it.id}">&times;</button>`;
-  if(inB)return `<article class="card">${thumb}<div class="body">${title}${hostLine}${vsel}<div class="prow">${price}</div>${fo?`<span class="tag">${esc(fo.name)}</span>`:''}
+  if(inB)return `<article class="card" data-card="${it.id}">${thumb}<div class="body">${title}${hostLine}${vsel}<div class="prow">${price}</div>${fo?`<span class="tag">${esc(fo.name)}</span>`:''}
     <div class="foot"><button class="btn s" style="flex:1" data-act="again" data-id="${it.id}">&#8634; Buy again</button>${edit}${del}</div></div></article>`;
-  if(compact)return `<article class="card compact">${thumb}<div class="body">${title}${vsel}${splitBtn}<div class="prow">${price}${qty}</div>${gsel}
+  if(compact)return `<article class="card compact" data-card="${it.id}">${thumb}<div class="body">${title}${vsel}${splitBtn}<div class="prow">${price}${qty}</div>${gsel}
     <div class="foot"><button class="btn s" data-act="bought" data-id="${it.id}">✓ Bought</button><span style="flex:1"></span>${edit}</div></div></article>`;
-  return `<article class="card">${thumb}<div class="body">${title}${hostLine}${vsel}${splitBtn}
+  return `<article class="card" data-card="${it.id}">${thumb}<div class="body">${title}${hostLine}${vsel}${splitBtn}
     <div class="prow">${price}${qty}</div>${fo&&S.ui.folder==='all'?`<span class="tag">${esc(fo.name)}</span>`:''}
     <div class="foot">${gsel}${edit}${del}</div><button class="btn s wide" data-act="bought" data-id="${it.id}">✓ Mark as bought</button></div></article>`;
 }
+/* ---- card size (Large / Medium / Small) ---- */
+const DENS=[['m','Large cards',2],['c','Medium cards',3],['d','Small cards',4]];
+const gridIcon=k=>{const g=1.4,s=(16-g*(k-1))/k;let r='';for(let y=0;y<k;y++)for(let x=0;x<k;x++)r+=`<rect x="${(x*(s+g)).toFixed(2)}" y="${(y*(s+g)).toFixed(2)}" width="${s.toFixed(2)}" height="${s.toFixed(2)}" rx="1"/>`;return `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${r}</svg>`};
+$('#dens').innerHTML=DENS.map(([d,t,k])=>`<button type="button" data-d="${d}" title="${t}" aria-label="${t}">${gridIcon(k)}</button>`).join('');
+$('#dens').onclick=e=>{const b=e.target.closest('button[data-d]');if(b){S.ui.density=b.dataset.d;save();render()}};
+function renderViewbar(){
+  $('#viewbar').hidden=S.ui.view!=='gallery'||!scope().length;
+  document.querySelectorAll('#dens button').forEach(b=>b.classList.toggle('on',b.dataset.d===(S.ui.density||'m')))}
+/* smaller card: everything stays visible (picture, name, variant, price, quantity, group, folder) and the controls shrink to one row */
+function mini(it,inB){
+  const vs=it.variants||[],g=gid(it),fo=S.folders.find(x=>x.id===it.folderId),u=unit(it),q=it.qty||1,im=imgSrc(it);
+  const takenBy=inB?new Set():new Set(famActive(it).filter(s=>s!==it).map(s=>s.variant));
+  const vsel=vs.length?`<select class="sel s" aria-label="Variant" data-f="variant" data-id="${it.id}">${vs.map((v,i)=>`<option value="${i}" ${i===it.variant?'selected':''} ${takenBy.has(i)?'disabled':''}>${esc(v.name)}${hasP(v)?' · '+fmt(parseFloat(v.price)):''}${takenBy.has(i)?' (in another item)':''}</option>`).join('')}</select>`:'';
+  const title=it.url?`<span class="ttl lnk" data-open="${it.id}" title="Double-tap to open the link">${esc(it.title||'Untitled')}</span>`:`<span class="ttl">${esc(it.title||'Untitled')}</span>`;
+  const gsel=`<select class="sel s" aria-label="Priority group" data-f="group" data-id="${it.id}">${GROUPS.map(x=>`<option value="${x}" ${x===g?'selected':''}>${esc(gname(x))}</option>`).join('')}</select>`;
+  const nFam=famActive(it).length;
+  const thumb=`<div class="thumb">&#9825;${im?`<img src="${esc(im)}" alt="" onerror="this.remove()">`:''}${inB?'':`<span class="badge ${g}"><span class="dot"></span>${esc(gname(g))}</span>`}${q>1?`<span class="qb">×${q}</span>`:''}</div>`;
+  const acts=inB
+    ?`<div class="acts"><button type="button" class="again" data-act="again" data-id="${it.id}" title="Buy again" aria-label="Buy again">&#8634;<span class="lbl"> Buy again</span></button><button type="button" data-act="edit" data-id="${it.id}" title="Edit" aria-label="Edit">&#9998;</button></div>`
+    :`<div class="acts"><button type="button" class="ok" data-act="bought" data-id="${it.id}" title="Mark as bought" aria-label="Mark as bought">✓</button>${vs.length>=2?`<button type="button" data-act="split" data-id="${it.id}" title="${nFam>1?`Split into ${nFam} items · manage`:'Split variants into groups'}" aria-label="Split variants into groups">⑂${nFam>1?`<sup>${nFam}</sup>`:''}</button>`:''}<button type="button" data-act="edit" data-id="${it.id}" title="Edit" aria-label="Edit">&#9998;</button></div>`;
+  return `<article class="card mini" data-card="${it.id}">${thumb}<div class="body">${title}${vsel}<div class="price">${fmt(u*q)}</div>${inB?'':gsel}${fo&&(inB||S.ui.folder==='all')?`<span class="tag">${esc(fo.name)}</span>`:''}${acts}</div></article>`}
 function renderContent(){
   const items=scope(),el=$('#content'),b=inBought();
   if(!items.length){
@@ -357,7 +445,8 @@ function renderContent(){
     el.innerHTML=`<div class="empty"><h2>${t[0]}</h2><div>${t[1]}</div></div>`;return}
   if(S.ui.view==='gallery'){
     const sorted=b?[...items].sort((x,y)=>(y.boughtAt||0)-(x.boughtAt||0)):[...items].sort((x,y)=>GROUPS.indexOf(gid(x))-GROUPS.indexOf(gid(y)));
-    el.innerHTML=`<div class="grid">${sorted.map(i=>card(i,false,b)).join('')}</div>`;return}
+    const dn=S.ui.density||'m';
+    el.innerHTML=`<div class="grid d${dn}">${sorted.map(i=>dn==='m'?card(i,false,b):mini(i,b)).join('')}</div>`;return}
   let run=0;
   el.innerHTML=`<div class="board">${GROUPS.map(g=>{
     const its=items.filter(i=>gid(i)===g);if(g==='none'&&!its.length)return '';
@@ -405,6 +494,10 @@ function moveToBought(its){
   its.forEach(i=>{i.bought=true;i.boughtAt=t;i.group='none'});   /* folder is kept; priority group resets */
   save();render();
   toast(its.length===1?'Moved to Bought':`${its.length} items moved to Bought`,'Undo',()=>{snap.forEach(([i,g])=>{i.bought=false;delete i.boughtAt;i.group=g});save();render()})}
+async function removeItem(id){
+  const it=S.items.find(i=>i.id===id);if(!it)return false;
+  if(!(await confirm2(`Remove “${it.title||'this item'}”?`)))return false;
+  const f=it.fam,img=it.image;S.items=S.items.filter(i=>i.id!==id);tidyFam(f);dropUnused(img);save();render();return true}
 document.addEventListener('click',async e=>{
   const a=e.target.closest('[data-act]');if(!a)return;
   const id=a.dataset.id,act=a.dataset.act,it=S.items.find(i=>i.id===id),f=S.folders.find(x=>x.id===S.ui.folder);
@@ -420,8 +513,9 @@ document.addEventListener('click',async e=>{
     const its=scope().filter(i=>gid(i)===id);if(!its.length)return;
     if(await confirm2(`Mark all ${its.length} item${its.length===1?'':'s'} in “${gname(id)}” as bought?`,'Mark all bought'))moveToBought(its)}
   else if(act==='edit')openModal(id);
+  else if(act==='arrange')openFold();
   else if(act==='split'&&it)openSplit(id);
-  else if(act==='del'){if(await confirm2(`Remove “${it.title||'this item'}”?`)){const f=it.fam,img=it.image;S.items=S.items.filter(i=>i.id!==id);tidyFam(f);dropUnused(img);save();render()}}
+  else if(act==='del')removeItem(id);
   else if(act==='inc'){it.qty=(it.qty||1)+1;save();render()}
   else if(act==='dec'){it.qty=Math.max(1,(it.qty||1)-1);save();render()}
 });
@@ -446,7 +540,7 @@ $('#pasteBtn').onclick=async()=>{
   try{
     if(!(navigator.clipboard&&navigator.clipboard.readText))throw new Error('unsupported');
     const t=await navigator.clipboard.readText(),u=linkIn(t);
-    if(u){box.value=u;mst('Link pasted.')}
+    if(u){box.value=u;mst('Link pasted.');scheduleDup(0)}
     else mst(t&&t.trim()?'Your clipboard has text, but no link in it.':'Your clipboard is empty.',true)
   }catch{
     /* the browser refused to let the page read the clipboard: fall back to pasting by hand */
@@ -454,7 +548,7 @@ $('#pasteBtn').onclick=async()=>{
 /* pasting by hand into the link box keeps only the link, not the whole share message */
 $('#f_url').addEventListener('paste',e=>{
   const t=e.clipboardData?e.clipboardData.getData('text'):'',u=linkIn(t);
-  if(u&&u!==t.trim()){e.preventDefault();e.target.value=u;mst('Link picked out of the pasted text.')}});
+  if(u&&u!==t.trim()){e.preventDefault();e.target.value=u;mst('Link picked out of the pasted text.');scheduleDup(0)}});
 
 /* ---- add / edit ---- */
 const modal=$('#modal');
@@ -462,7 +556,7 @@ function varRow(v={name:'',price:''}){
   const d=document.createElement('div');d.className='vr';
   d.innerHTML=`<input class="in" placeholder="e.g. Large / Black" value="${esc(v.name)}"><input class="in" inputmode="decimal" placeholder="Price" value="${v.price==null?'':esc(v.price)}"><button type="button" class="ico" aria-label="Remove variant">&times;</button>`;
   d.querySelector('button').onclick=()=>d.remove();$('#vlist').appendChild(d)}
-function setImg(v){modal._img=v||'';$('#uncrop').hidden=true;const s=isRef(v)?(IMG[v]||''):(v||''),i=$('#pvImg');i.style.display=s?'block':'none';if(s)i.src=s}
+function setImg(v){modal._img=v||'';$('#uncrop').hidden=true;const s=isRef(v)?(IMG[v]||''):(v||''),i=$('#pvImg');i.style.display=s?'block':'none';if(s)i.src=s;scheduleDup()}
 function mst(t,err){const s=$('#mst');s.textContent=t||'';s.className='st'+(err?' err':'')}
 function loadPhoto(file,noCrop){
   if(!file||!file.type.startsWith('image/'))return;
@@ -496,6 +590,7 @@ function openModal(id){
   $('#f_folder').innerHTML=`<option value="">All items only</option>`+S.folders.map(f=>`<option value="${f.id}" ${f.id===it.folderId?'selected':''}>${esc(f.name)}</option>`).join('');
   $('#f_group').innerHTML=GROUPS.map(g=>`<option value="${g}" ${g===gid(it)?'selected':''}>${esc(gname(g))}</option>`).join('');
   $('#famNote').hidden=!(editing&&editing.fam);
+  $('#mDelete').hidden=!editing;$('#mSave').textContent='Save item';modal._ph=null;modal._phSrc=null;dupTok++;showDup([]);scheduleDup(editing?0:250);
   modal._variant=it.variant||0;mst('');modal.showModal();
 }
 $('#addVar').onclick=()=>varRow();
@@ -516,16 +611,137 @@ $('#mSave').onclick=async()=>{
     variant:variants.length?Math.min(modal._variant||0,variants.length-1):0,folderId:$('#f_folder').value||null,group:$('#f_group').value});
   if(!editing)S.items.unshift(o);
   /* items split from one product share title, picture, link, folder and the variant list; quantity, variant and group stay their own */
+  if(!editing||oldImg!==image)o.ph='';
   const f=o.fam;
   if(f){
     if(variants.length<2)S.items.forEach(s=>{if(s.fam===f)delete s.fam});   /* nothing left to split by */
     else S.items.forEach(s=>{if(s!==o&&s.fam===f){
-      Object.assign(s,{url:o.url,title:o.title,image:o.image,price:o.price,currency:o.currency,folderId:o.folderId,variants:JSON.parse(JSON.stringify(variants))});
+      Object.assign(s,{url:o.url,title:o.title,image:o.image,ph:o.ph,price:o.price,currency:o.currency,folderId:o.folderId,variants:JSON.parse(JSON.stringify(variants))});
       s.variant=Math.min(s.variant||0,variants.length-1)}})}
   if(oldImg&&oldImg!==image)dropUnused(oldImg);
-  save();render();modal.close();
+  save();render();modal.close();ensureHashes();
 };
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+
+/* ---- arrange folders ---- */
+const fd=$('#fold'),fl=$('#foldList');
+function renderFold(){
+  const cnt=id=>S.items.filter(i=>i.folderId===id&&!i.bought).length,last=S.folders.length-1;
+  fl.innerHTML=S.folders.map((f,i)=>`<div class="fr" data-id="${f.id}"><span class="fh" aria-hidden="true">⠿</span><span class="fn">${esc(f.name)}</span><span class="fc">${cnt(f.id)}</span><button type="button" data-fm="up" aria-label="Move ${esc(f.name)} up" ${i===0?'disabled':''}>▲</button><button type="button" data-fm="down" aria-label="Move ${esc(f.name)} down" ${i===last?'disabled':''}>▼</button></div>`).join('')}
+function openFold(){renderFold();fd.showModal()}
+function moveFolder(id,to){const a=S.folders,i=a.findIndex(f=>f.id===id);if(i<0||to<0||to>=a.length||to===i)return;const [f]=a.splice(i,1);a.splice(to,0,f);save();renderNav()}
+fl.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-fm]');if(!b||b.disabled)return;
+  const id=b.closest('.fr').dataset.id,i=S.folders.findIndex(f=>f.id===id);
+  moveFolder(id,b.dataset.fm==='up'?i-1:i+1);renderFold()});
+/* drag by the handle: the row follows the pointer, and the new order is saved when you let go */
+let fdrag=null;
+fl.addEventListener('pointerdown',e=>{
+  const h=e.target.closest('.fh');if(!h)return;e.preventDefault();
+  fdrag={row:h.closest('.fr')};fdrag.row.classList.add('drag');try{fl.setPointerCapture(e.pointerId)}catch{}});
+fl.addEventListener('pointermove',e=>{
+  if(!fdrag)return;
+  let before=null;
+  for(const r of [...fl.children]){if(r===fdrag.row)continue;const b=r.getBoundingClientRect();if(e.clientY<b.top+b.height/2){before=r;break}}
+  if(before!==fdrag.row.nextElementSibling)fl.insertBefore(fdrag.row,before)});
+function endDrag(){
+  if(!fdrag)return;fdrag.row.classList.remove('drag');
+  const order=[...fl.children].map(r=>r.dataset.id),cur=S.folders.map(f=>f.id).join();fdrag=null;
+  if(order.join()!==cur){S.folders.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));save();renderNav()}
+  renderFold()}
+fl.addEventListener('pointerup',endDrag);fl.addEventListener('pointercancel',endDrag);
+$('#foldDone').onclick=()=>fd.close();
+fd.addEventListener('click',e=>{if(e.target===fd)fd.close()});
+
+/* ---- duplicate check ----
+   Runs while you fill in the drawer (name, link, picture), before you save. It compares with every item you already have,
+   including bought ones, and never blocks saving. */
+const TRACK=/^(utm_|fbclid|gclid|spm|scm|mkt|share|from|source|ref|refer|campaign|clid|_gl|pvid|trackid|xptdk|sp_atk)/i;
+const ID_KEYS=['goods_id','goodsid','item_id','itemid','product_id','productid','pid','sku_id','skuid','id'];
+function linkKey(raw){
+  raw=(raw||'').trim();if(!raw)return '';
+  let u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)}catch{return ''}
+  const host=u.hostname.toLowerCase().replace(/^(www|m|mobile|h5)\./,'');
+  let path;try{path=decodeURIComponent(u.pathname)}catch{path=u.pathname}
+  path=path.replace(/\/+$/,'');let m;
+  if(/amazon\./.test(host)&&(m=path.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i)))return 'amazon:'+m[1].toUpperCase();
+  if((m=path.match(/-i\.(\d+)\.(\d+)/))||(m=path.match(/\/product\/(\d+)\/(\d+)/)))return `shopee:${m[1]}.${m[2]}`;
+  if((m=path.match(/-i(\d+)(?:-s\d+)?\.html/)))return 'lazada:'+m[1];
+  const ps=[...u.searchParams];
+  for(const k of ID_KEYS){const hit=ps.find(([a])=>a.toLowerCase()===k);if(hit&&hit[1])return `${host}#${k}=${hit[1]}`}
+  const q=ps.filter(([k])=>!TRACK.test(k)).map(([k,v])=>k+'='+v).sort().join('&');
+  return host+path+(q?'?'+q:'')}
+const tnorm=s=>(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+function toks(s){if(s.includes(' '))return s.split(' ');const c=[...s];return c.length<2?c:c.slice(0,-1).map((x,i)=>x+c[i+1])}
+function titleSim(a,b){
+  a=tnorm(a);b=tnorm(b);if(a.length<3||b.length<3)return false;if(a===b)return true;
+  const A=new Set(toks(a)),B=new Set(toks(b));let k=0;A.forEach(t=>{if(B.has(t))k++});
+  return A.size>=3&&B.size>=3&&k/(A.size+B.size-k)>=0.8}
+/* picture fingerprint (difference hash): the same photo still matches after resizing or re-saving */
+const gray=(d,i)=>d[i]*.299+d[i+1]*.587+d[i+2]*.114;
+function hashImg(src){return new Promise(res=>{
+  const i=new Image();
+  i.onload=()=>{try{
+    const c=document.createElement('canvas');c.width=9;c.height=8;const x=c.getContext('2d');
+    x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,9,8);x.drawImage(i,0,0,9,8);
+    const d=x.getImageData(0,0,9,8).data;let bits='',ones=0;
+    for(let y=0;y<8;y++)for(let k=0;k<8;k++){const b=gray(d,(y*9+k)*4)>gray(d,(y*9+k+1)*4)?1:0;ones+=b;bits+=b}
+    res(ones<6||ones>58?'-':bits)}catch{res('-')}};      /* '-' = too plain to compare */
+  i.onerror=()=>res('-');i.src=src})}
+const similar=(a,b)=>{if(!a||!b||a.length!==64||b.length!==64)return false;let h=0;for(let k=0;k<64;k++)if(a[k]!==b[k])h++;return h<=6};
+let hashJob=null;
+function ensureHashes(){
+  if(hashJob)return hashJob;
+  hashJob=(async()=>{
+    let ch=false;
+    for(const it of S.items){
+      if(it.ph||!it.image)continue;const src=imgSrc(it);
+      if(!src.startsWith('data:'))continue;
+      it.ph=await hashImg(src);ch=true}
+    if(ch)persist()})().finally(()=>{hashJob=null});
+  return hashJob}
+let dupTok=0,dupT=null;
+function scheduleDup(ms){clearTimeout(dupT);dupT=setTimeout(checkDup,ms==null?250:ms)}
+async function checkDup(){
+  if(!modal.open)return;
+  const tok=++dupTok;
+  const url=$('#f_url').value.trim(),title=$('#f_title').value.trim(),img=modal._img||'';
+  const lk=linkKey(url),local=img&&(img.startsWith('data:')||isRef(img));
+  let ph='';
+  if(local){
+    if(modal._phSrc===img&&modal._ph!=null)ph=modal._ph;
+    else{ph=await hashImg(isRef(img)?(IMG[img]||''):img);if(tok!==dupTok)return;modal._phSrc=img;modal._ph=ph}
+    await ensureHashes();if(tok!==dupTok)return}
+  const fam=editing&&editing.fam,res=[];
+  for(const it of S.items){
+    if(it===editing||(fam&&it.fam===fam))continue;
+    const why=[];
+    if(lk&&linkKey(it.url)===lk)why.push('Same link');
+    if(title&&it.title&&titleSim(title,it.title))why.push('Same name');
+    if(img&&(local?similar(ph,it.ph):it.image===img))why.push('Same photo');
+    if(why.length)res.push({it,why})}
+  res.sort((a,b)=>b.why.length-a.why.length);
+  if(tok===dupTok)showDup(res)}
+function showDup(res){
+  const box=$('#dup');box.hidden=!res.length;$('#dupNote').hidden=!res.length;
+  $('#mSave').textContent=res.length&&!editing?'Save anyway':'Save item';
+  if(!res.length)return;
+  $('#dupH').textContent=res.length===1?'⚠ You may have already added this':'⚠ You may have already added these';
+  $('#dupL').innerHTML=res.slice(0,3).map(({it,why})=>{
+    const fo=S.folders.find(f=>f.id===it.folderId),im=imgSrc(it);
+    const where=it.bought?'Already bought':`In “${gname(gid(it))}”`;
+    return `<div class="dupi"><div class="dt">${im?`<img src="${esc(im)}" alt="">`:'&#9825;'}</div><div class="di"><div class="dn">${esc(it.title||'Untitled')}</div><div class="dm">${esc(where)}${fo?' · '+esc(fo.name):''}</div><div class="dw">${why.map(w=>`<span>${w}</span>`).join('')}</div></div><button type="button" class="btn s" data-dup="${it.id}">Go to item</button></div>`}).join('')
+    +(res.length>3?`<div class="st">and ${res.length-3} more</div>`:'')}
+function showItem(id){
+  const it=S.items.find(i=>i.id===id);if(!it)return;
+  modal.close();ui.q='';$('#search').value='';
+  S.ui.view='gallery';S.ui.folder=it.bought?'bought':'all';save();render();
+  const el=document.querySelector(`[data-card="${id}"]`);
+  if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}
+$('#dup').addEventListener('click',e=>{const b=e.target.closest('[data-dup]');if(b)showItem(b.dataset.dup)});
+$('#f_title').addEventListener('input',()=>scheduleDup());
+$('#f_url').addEventListener('input',()=>scheduleDup());
+$('#mDelete').onclick=async()=>{if(editing&&await removeItem(editing.id))modal.close()};
 
 /* ---- split variants into priority groups ----
    An item with variants stays ONE item until you put variants into priority groups. Every variant you put in a group
@@ -740,7 +956,7 @@ $('#gdOff').onclick=()=>{gd.on=false;gd.tok='';gd.exp=0;gdTokSave();gdCfg();gdUi
     for(const it of S.items)if(typeof it.image==='string'&&it.image.startsWith('data:')){it.image=await storeImage(it.image);moved=true}
     if(S.items.length){const used=new Set(S.items.map(i=>i.image));Object.keys(IMG).forEach(k=>{if(isRef(k)&&!used.has(k)){delete IMG[k];idbTx(s=>s.delete(k))}})}
     if(moved){if(!S.updatedAt)S.updatedAt=Date.now();persist()}}
-  render();
+  render();ensureHashes();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch{}
   if(gd.on&&gd.clientId){gdBadge('busy');gdBusy=true;
     try{await gdSync(false,false);gdBadge('ok')}catch(e){gdBadge('auth',e)}gdBusy=false}
